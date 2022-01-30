@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace Med.Models
 {
@@ -12,6 +13,6 @@ namespace Med.Models
         /// </summary>
         public bool Gender { get; set; }
 
-        public List<Appointment> Appointments { get; set; }
+        public List<Appointment> Appointments { get; set; } = new List<Appointment>();
     }
 }
