@@ -16,6 +16,6 @@ namespace Med.Models
         /// <summary>
         /// Наименование должности
         /// </summary>
-        public string PositionName { get; set; }
+        public string Name { get; set; }
     }
 }

@@ -16,11 +16,11 @@ namespace Med.Models
         /// <summary>
         /// Название отделения
         /// </summary>
-        public string? DepartmentName { get; set; }
+        public string? Name { get; set; }
         /// <summary>
         /// Этаж
         /// </summary>
-        public byte Level { get; set; }
+        public byte? Level { get; set; }
         /// <summary>
         /// Корпус
         /// </summary>

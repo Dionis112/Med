@@ -29,9 +29,9 @@ namespace Med.Models
         public int DepartmentId { get; set; }
 
 
-        public Position Position { get; set; } = new();
-        public Department Department { get; set; } = new();
-        public List<WorkSchedule> WorkSchedules { get; set; } = new();
-        public List<Appointment> Appointments { get; set; } = new();
+        public Position? Position { get; set; } 
+        public Department? Department { get; set; } 
+        public List<WorkSchedule>? WorkSchedules { get; set; }
+        public List<Appointment>? Appointments { get; set; } 
     }
 }

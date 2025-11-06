@@ -24,8 +24,8 @@ namespace Med.Models
 
         public ApplicationContext()
         {
-            Database.EnsureDeleted();
-            Database.EnsureCreated();           
+            //Database.EnsureDeleted();
+            Database.EnsureCreated();
         }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -40,10 +40,11 @@ namespace Med.Models
             {
                 AddDays(ac);
                 AddPositions(ac);
+                AddDepartment(ac);
             }
         }
 
-        private void AddDays(ApplicationContext ac)
+        private static void AddDays(ApplicationContext ac)
         {
             var daysWeek = ac.DayWeeks.ToList();
             if (daysWeek.Count > 0)
@@ -86,10 +87,10 @@ namespace Med.Models
             ac.SaveChanges();
         }
 
-        private void AddPositions(ApplicationContext ac)
+        private static void AddPositions(ApplicationContext ac)
         {
             var positions = ac.Positions.ToList();
-            if(positions.Count > 0)
+            if (positions.Count > 0)
             {
                 return;
             }
@@ -98,21 +99,65 @@ namespace Med.Models
             {
                 new Position
                 {
-                    PositionName = "Главный врач",
+                    Name = "Главный врач",
                 },
                 new Position
                 {
-                    PositionName = "Врач",
+                    Name = "Врач",
                 },
                 new Position
                 {
-                    PositionName = "Медсестра",
+                    Name = "Медсестра",
                 },
                 new Position
                 {
-                    PositionName = "Медбрат",
+                    Name = "Медбрат",
+                },
+                new Position
+                {
+                    Name = "Терапевт",
+                },
+                new Position
+                {
+                    Name = "Педиатр",
                 }
             };
+
+            ac.Positions.AddRange(positions);
+            ac.SaveChanges();
+        }
+
+        private static void AddDepartment(ApplicationContext ac)
+        {
+            var department = ac.Departments.ToList();
+            if (department.Count > 0)
+            {
+                return;
+            }
+
+            department = new List<Department>
+            {
+                new Department
+                {
+                    Name = "Терапевтическое отделение",
+
+                },
+                new Department
+                {
+                    Name = "Хирургическое отделение",
+                },
+                new Department
+                {
+                    Name = "Административное отделение",
+                },
+                new Department
+                {
+                    Name = "Гастроэнтерологическое отделение",
+                }
+            };
+
+            ac.Departments.AddRange(department);
+            ac.SaveChanges();
         }
     }
 }
